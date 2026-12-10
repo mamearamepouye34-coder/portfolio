@@ -1,0 +1,10 @@
+{
+  "description": "This platform connects professionals with UI/UX designers and frontend developers, streamlining project collaboration and enhancing design quality.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

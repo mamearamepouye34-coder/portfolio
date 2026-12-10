@@ -1,0 +1,119 @@
+import { usePortfolio } from '../../context/PortfolioContext';
+import { ScrollScrubPhrase, SplitWordReveal } from './AnimatedText';
+import { useInViewReveal, useParallax } from './useScrollMotion';
+import VisualSlot from './VisualSlot';
+
+export default function AboutSection() {
+  const { state } = usePortfolio();
+  const { settings } = state;
+  const { ref: parallaxRef, offset } = useParallax<HTMLDivElement>(26);
+  const { ref: bioRef, isVisible: bioVisible } = useInViewReveal<HTMLDivElement>(0.2);
+
+  return (
+    <section
+      id="a-propos"
+      className="relative bg-[var(--pf-bg)] py-24 sm:py-32 lg:py-44"
+    >
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
+        <div className="mb-10 flex items-center gap-3 sm:mb-14">
+          <span className="h-[1px] w-8 bg-[var(--pf-accent)]" />
+          <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--pf-muted)]">
+            À propos
+          </span>
+        </div>
+
+        <div className="mb-16 max-w-5xl sm:mb-24">
+          <ScrollScrubPhrase
+            text={settings.aboutStatement}
+            className="font-[family-name:var(--font-heading)] text-[clamp(1.85rem,4.5vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--pf-fg)]"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5 lg:col-start-1">
+            <div
+              ref={parallaxRef}
+              className="group relative mx-auto max-w-md will-change-transform lg:mx-0 lg:max-w-none"
+              style={{
+                transform: `translate3d(0, ${offset.toFixed(2)}px, 0)`,
+              }}
+            >
+              {/* Decorative accent circle behind top-left corner */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-5 -top-5 h-24 w-24 rounded-full bg-[var(--pf-accent)] transition-transform duration-700 group-hover:scale-105 sm:-left-8 sm:-top-8 sm:h-32 sm:w-32"
+                style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+              />
+
+              {/* Offset architectural rectangle outline behind bottom-right corner */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-4 -right-4 left-6 top-6 border-[1.5px] border-[var(--pf-fg)] transition-transform duration-700 group-hover:translate-x-1 group-hover:translate-y-1 sm:-bottom-5 sm:-right-5"
+                style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+              />
+
+              {/* Framed portrait */}
+              <div className="relative z-10 border border-[var(--pf-border)] bg-[var(--pf-bg)] p-2.5 sm:p-3.5">
+                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                  <VisualSlot
+                    src={settings.portraitImage}
+                    alt={`Portrait de ${settings.firstName} ${settings.lastName}`}
+                    variant="portrait"
+                    label={settings.portraitCaption}
+                    imgClassName="object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+              </div>
+
+              <div className="relative z-10 mt-6 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[var(--pf-muted)]">
+                <span>{settings.portraitCaption}</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--pf-accent)]" />
+              </div>
+            </div>
+          </div>
+
+          <div ref={bioRef} className="lg:col-span-6 lg:col-start-7">
+            <div className="max-w-xl space-y-7">
+              {settings.bioParagraphs[0] && (
+                <SplitWordReveal
+                  as="p"
+                  text={settings.bioParagraphs[0]}
+                  className="text-lg font-normal leading-[1.65] text-[var(--pf-fg)] sm:text-xl"
+                  delayStepMs={18}
+                />
+              )}
+
+              {settings.bioParagraphs.slice(1).map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="text-base font-light leading-[1.75] text-[var(--pf-fg)]/75 transition-all duration-700 sm:text-lg"
+                  style={{
+                    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    transitionDelay: `${240 + idx * 120}ms`,
+                    opacity: bioVisible ? 1 : 0,
+                    transform: bioVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, 18px, 0)',
+                  }}
+                >
+                  {paragraph}
+                </p>
+              ))}
+
+              <div
+                className="flex items-center gap-4 pt-4 transition-all duration-700"
+                style={{
+                  transitionDelay: '380ms',
+                  opacity: bioVisible ? 1 : 0,
+                }}
+              >
+                <span className="inline-block h-3 w-3 rounded-full bg-[var(--pf-accent)]" />
+                <span className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--pf-muted)]">
+                  Design graphique &bull; Digital &bull; Expériences visuelles
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

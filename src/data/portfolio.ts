@@ -1,0 +1,188 @@
+/**
+ * MODÈLES ET DONNÉES PAR DÉFAUT DU PORTFOLIO
+ * Utilisés comme valeurs initiales et solution de repli si Supabase n'est pas encore configuré.
+ */
+
+export interface SocialLink {
+  label: string;
+  url: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  sortOrder: number;
+  title: string;
+  category: string;
+  shortDescription: string;
+  image: string;
+  aspect: 'landscape' | 'portrait' | 'square';
+  gallery: string[];
+  editorialNote: string;
+  meta: {
+    context: string;
+    deliverables: string[];
+  };
+}
+
+export interface ExpertiseItem {
+  id: string;
+  index: string;
+  sortOrder: number;
+  title: string;
+  tag: string;
+}
+
+export interface PortfolioSettings {
+  firstName: string;
+  lastName: string;
+  roleLabel: string;
+  heroHeadline: string;
+  marqueeWords: string[];
+  aboutStatement: string;
+  bioParagraphs: string[];
+  portraitImage: string;
+  portraitCaption: string;
+  statementQuote: string;
+  contactHeadline: string;
+  contactEmail: string;
+  contactCtaLabel: string;
+  socials: SocialLink[];
+  fontHeading: string;
+  fontBody: string;
+  paletteId: string;
+  colorBg: string;
+  colorFg: string;
+  colorAccent: string;
+}
+
+export interface PortfolioState {
+  settings: PortfolioSettings;
+  expertises: ExpertiseItem[];
+  projects: ProjectItem[];
+}
+
+export const PORTFOLIO_NAVIGATION = [
+  { label: 'Accueil', href: '#accueil' },
+  { label: 'À propos', href: '#a-propos' },
+  { label: 'Projets', href: '#projets' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
+  settings: {
+    firstName: 'Mame Arame',
+    lastName: 'Pouye',
+    roleLabel: 'Assistante digitale en formation',
+    heroHeadline:
+      "Assistante digitale en formation, passionnée par le design graphique, le digital et la création d'expériences visuelles.",
+    marqueeWords: ['DESIGN GRAPHIQUE', 'DIGITAL DESIGN', 'CRÉATIVITÉ', 'UI/UX'],
+    aboutStatement:
+      'Allier sensibilité graphique et culture digitale pour façonner des projets justes et mémorables.',
+    bioParagraphs: [
+      "Actuellement assistante digitale en formation, je développe un regard transversal entre design graphique, communication visuelle et expériences numériques.",
+      "J'accorde une attention particulière à la clarté des compositions, à la force typographique et à la cohérence de chaque univers de marque.",
+    ],
+    portraitImage: '/images/portrait.jpg',
+    portraitCaption: 'Mame Arame Pouye',
+    statementQuote: 'Je transforme les idées en expériences visuelles.',
+    contactHeadline: 'Un projet en tête ? Parlons-en.',
+    contactEmail: 'mamearamepouye34@gmail.com',
+    contactCtaLabel: 'Envoyer un message',
+    socials: [
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/' },
+      { label: 'Behance', url: 'https://www.behance.net/' },
+      { label: 'Instagram', url: 'https://www.instagram.com/' },
+    ],
+    fontHeading: 'Poppins',
+    fontBody: 'Poppins',
+    paletteId: 'saumon-editorial',
+    colorBg: '#FFFFFF',
+    colorFg: '#171717',
+    colorAccent: '#F28C82',
+  },
+
+  expertises: [
+    { id: 'exp-1', index: '01', sortOrder: 1, title: 'Design graphique', tag: 'Éditorial & Print' },
+    { id: 'exp-2', index: '02', sortOrder: 2, title: 'UI/UX Design', tag: 'Interfaces & Parcours' },
+    { id: 'exp-3', index: '03', sortOrder: 3, title: 'Création digitale', tag: 'Expériences Web' },
+    { id: 'exp-4', index: '04', sortOrder: 4, title: 'Identité visuelle', tag: 'Direction Artistique' },
+    { id: 'exp-5', index: '05', sortOrder: 5, title: 'Création de contenus', tag: 'Storytelling Visuel' },
+  ],
+
+  projects: [
+    {
+      id: 'pharma-plus',
+      index: '01',
+      sortOrder: 1,
+      title: 'Pharma+',
+      category: 'Identité visuelle & Projet digital',
+      shortDescription: 'Identité visuelle et projet digital dans le domaine de la santé.',
+      image: '',
+      aspect: 'landscape',
+      gallery: ['', ''],
+      editorialNote:
+        'Emplacement dédié à la présentation de votre démarche pour Pharma+ : positionnement, choix typographiques, palette et réflexion digitale autour de la santé.',
+      meta: {
+        context: 'Domaine de la santé',
+        deliverables: ['Identité visuelle', 'Projet digital', 'Direction artistique'],
+      },
+    },
+    {
+      id: 'lolli',
+      index: '02',
+      sortOrder: 2,
+      title: 'Lolli',
+      category: 'Projet collectif & Innovation',
+      shortDescription: "Projet collectif autour de l'innovation et de la technologie.",
+      image: '',
+      aspect: 'portrait',
+      gallery: ['', ''],
+      editorialNote:
+        "Emplacement dédié au récit du projet collectif Lolli : votre rôle au sein de l'équipe, la vision technologique et les partis pris créatifs.",
+      meta: {
+        context: 'Innovation & Technologie',
+        deliverables: ['Travail collectif', 'Concept digital', 'Design visuel'],
+      },
+    },
+    {
+      id: 'fruvita',
+      index: '03',
+      sortOrder: 3,
+      title: 'Fruvita',
+      category: 'Identité visuelle',
+      shortDescription: "Identité visuelle d'une marque de jus.",
+      image: '',
+      aspect: 'portrait',
+      gallery: ['', ''],
+      editorialNote:
+        "Emplacement dédié à l'univers Fruvita : création de l'identité de marque, système graphique, tonalité fraîche et déclinaisons visuelles.",
+      meta: {
+        context: 'Marque de jus',
+        deliverables: ['Identité visuelle', 'Univers de marque', 'Supports graphiques'],
+      },
+    },
+    {
+      id: 'mon-jewelry',
+      index: '04',
+      sortOrder: 4,
+      title: 'Mon Jewelry',
+      category: 'Identité visuelle',
+      shortDescription: "Projet de création d'identité visuelle.",
+      image: '',
+      aspect: 'landscape',
+      gallery: ['', ''],
+      editorialNote:
+        "Emplacement dédié au projet Mon Jewelry : recherche esthétique, construction du logotype, finesse éditoriale et mise en scène de l'identité.",
+      meta: {
+        context: 'Création de marque',
+        deliverables: ['Identité visuelle', 'Logotype', 'Charte graphique'],
+      },
+    },
+  ],
+};
+
+// Rétro-compatibilité éventuelle
+export const PORTFOLIO_DATA = {
+  navigation: PORTFOLIO_NAVIGATION,
+};

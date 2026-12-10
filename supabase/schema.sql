@@ -1,0 +1,202 @@
+-- =============================================================================
+-- SCHEMA SUPABASE POUR LE PORTFOLIO DE MAME ARAME POUYE
+-- Exécutez ce script dans Supabase > SQL Editor > New query
+-- =============================================================================
+
+-- 1. Table des paramètres généraux (profil, thème, polices, contact)
+create table if not exists public.portfolio_settings (
+  id text primary key default 'default',
+  first_name text not null default 'Mame Arame',
+  last_name text not null default 'Pouye',
+  role_label text not null default 'Assistante digitale en formation',
+  hero_headline text not null default 'Assistante digitale en formation, passionnée par le design graphique, le digital et la création d''expériences visuelles.',
+  marquee_words jsonb not null default '["DESIGN GRAPHIQUE", "DIGITAL DESIGN", "CRÉATIVITÉ", "UI/UX"]'::jsonb,
+  about_statement text not null default 'Allier sensibilité graphique et culture digitale pour façonner des projets justes et mémorables.',
+  bio_paragraphs jsonb not null default '["Actuellement assistante digitale en formation, je développe un regard transversal entre design graphique, communication visuelle et expériences numériques.", "J''accorde une attention particulière à la clarté des compositions, à la force typographique et à la cohérence de chaque univers de marque."]'::jsonb,
+  portrait_image text not null default '/images/portrait.jpg',
+  portrait_caption text not null default 'Mame Arame Pouye',
+  statement_quote text not null default 'Je transforme les idées en expériences visuelles.',
+  contact_headline text not null default 'Un projet en tête ? Parlons-en.',
+  contact_email text not null default 'mamearamepouye34@gmail.com',
+  contact_cta_label text not null default 'Envoyer un message',
+  socials jsonb not null default '[{"label":"LinkedIn","url":"https://www.linkedin.com/"},{"label":"Behance","url":"https://www.behance.net/"},{"label":"Instagram","url":"https://www.instagram.com/"}]'::jsonb,
+  font_heading text not null default 'Poppins',
+  font_body text not null default 'Poppins',
+  palette_id text not null default 'saumon-editorial',
+  color_bg text not null default '#FFFFFF',
+  color_fg text not null default '#171717',
+  color_accent text not null default '#F28C82',
+  updated_at timestamptz not null default now()
+);
+
+-- 2. Table des projets sélectionnés
+create table if not exists public.portfolio_projects (
+  id text primary key,
+  sort_order integer not null default 0,
+  title text not null,
+  category text not null,
+  short_description text not null default '',
+  image text not null default '',
+  aspect text not null default 'landscape' check (aspect in ('landscape', 'portrait', 'square')),
+  gallery jsonb not null default '["", ""]'::jsonb,
+  editorial_note text not null default '',
+  context text not null default '',
+  deliverables jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- 3. Table des compétences / expertises
+create table if not exists public.portfolio_expertises (
+  id uuid primary key default gen_random_uuid(),
+  sort_order integer not null default 0,
+  title text not null,
+  tag text not null default '',
+  created_at timestamptz not null default now()
+);
+
+-- =============================================================================
+-- DONNÉES INITIALES PAR DÉFAUT (sans écraser vos modifications futures)
+-- =============================================================================
+
+insert into public.portfolio_settings (id)
+values ('default')
+on conflict (id) do nothing;
+
+insert into public.portfolio_projects (id, sort_order, title, category, short_description, aspect, editorial_note, context, deliverables)
+values
+  (
+    'pharma-plus',
+    1,
+    'Pharma+',
+    'Identité visuelle & Projet digital',
+    'Identité visuelle et projet digital dans le domaine de la santé.',
+    'landscape',
+    'Emplacement dédié à la présentation de votre démarche pour Pharma+ : positionnement, choix typographiques, palette et réflexion digitale autour de la santé.',
+    'Domaine de la santé',
+    '["Identité visuelle", "Projet digital", "Direction artistique"]'::jsonb
+  ),
+  (
+    'lolli',
+    2,
+    'Lolli',
+    'Projet collectif & Innovation',
+    'Projet collectif autour de l''innovation et de la technologie.',
+    'portrait',
+    'Emplacement dédié au récit du projet collectif Lolli : votre rôle au sein de l''équipe, la vision technologique et les partis pris créatifs.',
+    'Innovation & Technologie',
+    '["Travail collectif", "Concept digital", "Design visuel"]'::jsonb
+  ),
+  (
+    'fruvita',
+    3,
+    'Fruvita',
+    'Identité visuelle',
+    'Identité visuelle d''une marque de jus.',
+    'portrait',
+    'Emplacement dédié à l''univers Fruvita : création de l''identité de marque, système graphique, tonalité fraîche et déclinaisons visuelles.',
+    'Marque de jus',
+    '["Identité visuelle", "Univers de marque", "Supports graphiques"]'::jsonb
+  ),
+  (
+    'mon-jewelry',
+    4,
+    'Mon Jewelry',
+    'Identité visuelle',
+    'Projet de création d''identité visuelle.',
+    'landscape',
+    'Emplacement dédié au projet Mon Jewelry : recherche esthétique, construction du logotype, finesse éditoriale et mise en scène de l''identité.',
+    'Création de marque',
+    '["Identité visuelle", "Logotype", "Charte graphique"]'::jsonb
+  )
+on conflict (id) do nothing;
+
+insert into public.portfolio_expertises (sort_order, title, tag)
+select v.sort_order, v.title, v.tag
+from (
+  values
+    (1, 'Design graphique', 'Éditorial & Print'),
+    (2, 'UI/UX Design', 'Interfaces & Parcours'),
+    (3, 'Création digitale', 'Expériences Web'),
+    (4, 'Identité visuelle', 'Direction Artistique'),
+    (5, 'Création de contenus', 'Storytelling Visuel')
+) as v(sort_order, title, tag)
+where not exists (select 1 from public.portfolio_expertises);
+
+-- =============================================================================
+-- SÉCURITÉ RLS (Row Level Security)
+-- Lecture publique du portfolio / Écriture réservée à l'administrateur connecté
+-- =============================================================================
+
+alter table public.portfolio_settings enable row level security;
+alter table public.portfolio_projects enable row level security;
+alter table public.portfolio_expertises enable row level security;
+
+-- Lecture publique
+drop policy if exists "Lecture publique settings" on public.portfolio_settings;
+create policy "Lecture publique settings"
+  on public.portfolio_settings for select
+  using (true);
+
+drop policy if exists "Lecture publique projects" on public.portfolio_projects;
+create policy "Lecture publique projects"
+  on public.portfolio_projects for select
+  using (true);
+
+drop policy if exists "Lecture publique expertises" on public.portfolio_expertises;
+create policy "Lecture publique expertises"
+  on public.portfolio_expertises for select
+  using (true);
+
+-- Écriture authentifiée uniquement
+drop policy if exists "Admin écriture settings" on public.portfolio_settings;
+create policy "Admin écriture settings"
+  on public.portfolio_settings for all
+  to authenticated
+  using (true)
+  with check (true);
+
+drop policy if exists "Admin écriture projects" on public.portfolio_projects;
+create policy "Admin écriture projects"
+  on public.portfolio_projects for all
+  to authenticated
+  using (true)
+  with check (true);
+
+drop policy if exists "Admin écriture expertises" on public.portfolio_expertises;
+create policy "Admin écriture expertises"
+  on public.portfolio_expertises for all
+  to authenticated
+  using (true)
+  with check (true);
+
+-- =============================================================================
+-- STOCKAGE MÉDIA (Portrait & visuels des projets)
+-- =============================================================================
+
+insert into storage.buckets (id, name, public)
+values ('portfolio-media', 'portfolio-media', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "Lecture publique médias" on storage.objects;
+create policy "Lecture publique médias"
+  on storage.objects for select
+  using (bucket_id = 'portfolio-media');
+
+drop policy if exists "Upload admin médias" on storage.objects;
+create policy "Upload admin médias"
+  on storage.objects for insert
+  to authenticated
+  with check (bucket_id = 'portfolio-media');
+
+drop policy if exists "Modification admin médias" on storage.objects;
+create policy "Modification admin médias"
+  on storage.objects for update
+  to authenticated
+  using (bucket_id = 'portfolio-media');
+
+drop policy if exists "Suppression admin médias" on storage.objects;
+create policy "Suppression admin médias"
+  on storage.objects for delete
+  to authenticated
+  using (bucket_id = 'portfolio-media');
