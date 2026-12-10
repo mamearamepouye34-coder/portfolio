@@ -157,6 +157,7 @@ export default function ProjectModal({
                   alt={`${project.title} — visuel complémentaire ${idx + 1}`}
                   variant="gallery"
                   label={`${project.title} — Visuel 0${idx + 2}`}
+                  imgClassName="object-contain bg-white p-2"
                 />
               </div>
             ))}

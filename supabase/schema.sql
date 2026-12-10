@@ -63,7 +63,7 @@ insert into public.portfolio_settings (id)
 values ('default')
 on conflict (id) do nothing;
 
-insert into public.portfolio_projects (id, sort_order, title, category, short_description, aspect, editorial_note, context, deliverables)
+insert into public.portfolio_projects (id, sort_order, title, category, short_description, image, aspect, gallery, editorial_note, context, deliverables)
 values
   (
     'pharma-plus',
@@ -71,7 +71,9 @@ values
     'Pharma+',
     'Identité visuelle & Projet digital',
     'Identité visuelle et projet digital dans le domaine de la santé.',
+    '',
     'landscape',
+    '["", ""]'::jsonb,
     'Emplacement dédié à la présentation de votre démarche pour Pharma+ : positionnement, choix typographiques, palette et réflexion digitale autour de la santé.',
     'Domaine de la santé',
     '["Identité visuelle", "Projet digital", "Direction artistique"]'::jsonb
@@ -82,7 +84,9 @@ values
     'Lolli',
     'Projet collectif & Innovation',
     'Projet collectif autour de l''innovation et de la technologie.',
+    '',
     'portrait',
+    '["", ""]'::jsonb,
     'Emplacement dédié au récit du projet collectif Lolli : votre rôle au sein de l''équipe, la vision technologique et les partis pris créatifs.',
     'Innovation & Technologie',
     '["Travail collectif", "Concept digital", "Design visuel"]'::jsonb
@@ -91,12 +95,14 @@ values
     'fruvita',
     3,
     'Fruvita',
-    'Identité visuelle',
-    'Identité visuelle d''une marque de jus.',
+    'Identité visuelle & Supports de communication',
+    'Identité visuelle complète d''une marque de jus naturels.',
+    '/images/fruvita/flyer.jpg',
     'portrait',
-    'Emplacement dédié à l''univers Fruvita : création de l''identité de marque, système graphique, tonalité fraîche et déclinaisons visuelles.',
-    'Marque de jus',
-    '["Identité visuelle", "Univers de marque", "Supports graphiques"]'::jsonb
+    '["/images/fruvita/logo.jpg", "/images/fruvita/billboard.jpg", "/images/fruvita/depliant.jpg", "/images/fruvita/carrousel.png", "/images/fruvita/totem.jpg"]'::jsonb,
+    'Création de l''identité visuelle complète de Fruvita : conception du logotype, déclinaisons print (flyer, dépliant triptyque), affichage grand format (panneau urbain et totem) ainsi que carrousel social media.',
+    'Marque de jus naturels',
+    '["Logo & Identité visuelle", "Affichage & Totem", "Flyer & Dépliant", "Carrousel Instagram"]'::jsonb
   ),
   (
     'mon-jewelry',
@@ -104,7 +110,9 @@ values
     'Mon Jewelry',
     'Identité visuelle',
     'Projet de création d''identité visuelle.',
+    '',
     'landscape',
+    '["", ""]'::jsonb,
     'Emplacement dédié au projet Mon Jewelry : recherche esthétique, construction du logotype, finesse éditoriale et mise en scène de l''identité.',
     'Création de marque',
     '["Identité visuelle", "Logotype", "Charte graphique"]'::jsonb
