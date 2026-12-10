@@ -160,6 +160,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
         '/images/fruvita/depliant.jpg',
         '/images/fruvita/carrousel.png',
         '/images/fruvita/totem.jpg',
+        '/images/fruvita/flyer-presentation.jpg',
       ],
       editorialNote:
         "Création de l'identité visuelle complète de Fruvita : conception du logotype, déclinaisons print (flyer, dépliant triptyque), affichage grand format (panneau urbain et totem) ainsi que carrousel social media.",

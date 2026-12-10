@@ -99,7 +99,7 @@ values
     'Identité visuelle complète d''une marque de jus naturels.',
     '/images/fruvita/flyer.jpg',
     'portrait',
-    '["/images/fruvita/logo.jpg", "/images/fruvita/billboard.jpg", "/images/fruvita/depliant.jpg", "/images/fruvita/carrousel.png", "/images/fruvita/totem.jpg"]'::jsonb,
+    '["/images/fruvita/logo.jpg", "/images/fruvita/billboard.jpg", "/images/fruvita/depliant.jpg", "/images/fruvita/carrousel.png", "/images/fruvita/totem.jpg", "/images/fruvita/flyer-presentation.jpg"]'::jsonb,
     'Création de l''identité visuelle complète de Fruvita : conception du logotype, déclinaisons print (flyer, dépliant triptyque), affichage grand format (panneau urbain et totem) ainsi que carrousel social media.',
     'Marque de jus naturels',
     '["Logo & Identité visuelle", "Affichage & Totem", "Flyer & Dépliant", "Carrousel Instagram"]'::jsonb
