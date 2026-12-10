@@ -109,13 +109,13 @@ values
     4,
     'Mon Jewelry',
     'Identité visuelle',
-    'Projet de création d''identité visuelle.',
-    '',
+    'Projet de création d''identité visuelle pour une marque de bijoux.',
+    '/images/jewelry/collection.jpg',
     'landscape',
-    '["", ""]'::jsonb,
-    'Emplacement dédié au projet Mon Jewelry : recherche esthétique, construction du logotype, finesse éditoriale et mise en scène de l''identité.',
-    'Création de marque',
-    '["Identité visuelle", "Logotype", "Charte graphique"]'::jsonb
+    '["/images/jewelry/logo.png"]'::jsonb,
+    'Création de l''identité visuelle Mon Jewelry : conception du logotype or et noir avec couronne géométrique et mise en page éditoriale de l''affiche de présentation de collection.',
+    'Création de marque — Bijouterie',
+    '["Identité visuelle", "Logotype", "Affiche collection"]'::jsonb
   )
 on conflict (id) do nothing;
 
