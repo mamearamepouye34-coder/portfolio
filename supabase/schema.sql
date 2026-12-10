@@ -83,13 +83,13 @@ values
     2,
     'Lolli',
     'Projet collectif & Innovation',
-    'Projet collectif autour de l''innovation et de la technologie.',
-    '',
+    'Projet collectif autour de l''innovation, de la donnée et de la technologie.',
+    '/images/lolli/identite-globale.jpg',
     'portrait',
-    '["", ""]'::jsonb,
-    'Emplacement dédié au récit du projet collectif Lolli : votre rôle au sein de l''équipe, la vision technologique et les partis pris créatifs.',
-    'Innovation & Technologie',
-    '["Travail collectif", "Concept digital", "Design visuel"]'::jsonb
+    '["/images/lolli/rollup.jpg", "/images/lolli/panneau.jpg", "/images/lolli/cartes-visite.jpg"]'::jsonb,
+    'Projet collectif Lolli — « Transformer la donnée en action ». Conception de l''identité visuelle et de ses supports de communication : papeterie corporate, cartes de visite, kakémono roll-up et affichage grand format.',
+    'Projet de groupe — Innovation & Technologie',
+    '["Travail collectif", "Identité visuelle", "Papeterie & Cartes de visite", "Roll-up & Affichage"]'::jsonb
   ),
   (
     'fruvita',

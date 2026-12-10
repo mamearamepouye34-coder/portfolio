@@ -134,15 +134,24 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
       sortOrder: 2,
       title: 'Lolli',
       category: 'Projet collectif & Innovation',
-      shortDescription: "Projet collectif autour de l'innovation et de la technologie.",
-      image: '',
+      shortDescription: "Projet collectif autour de l'innovation, de la donnée et de la technologie.",
+      image: '/images/lolli/identite-globale.jpg',
       aspect: 'portrait',
-      gallery: ['', ''],
+      gallery: [
+        '/images/lolli/rollup.jpg',
+        '/images/lolli/panneau.jpg',
+        '/images/lolli/cartes-visite.jpg',
+      ],
       editorialNote:
-        "Emplacement dédié au récit du projet collectif Lolli : votre rôle au sein de l'équipe, la vision technologique et les partis pris créatifs.",
+        "Projet collectif Lolli — « Transformer la donnée en action ». Conception de l'identité visuelle et de ses supports de communication : papeterie corporate, cartes de visite, kakémono roll-up et affichage grand format.",
       meta: {
-        context: 'Innovation & Technologie',
-        deliverables: ['Travail collectif', 'Concept digital', 'Design visuel'],
+        context: 'Projet de groupe — Innovation & Technologie',
+        deliverables: [
+          'Travail collectif',
+          'Identité visuelle',
+          'Papeterie & Cartes de visite',
+          'Roll-up & Affichage',
+        ],
       },
     },
     {
