@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { SplitLetterLine } from './AnimatedText';
+import InkPoolCanvas from './InkPoolCanvas';
 import { prefersReducedMotion } from './useScrollMotion';
 
 export default function HeroSection() {
@@ -10,6 +11,9 @@ export default function HeroSection() {
   const marqueeTrack = [...words, ...words, ...words, ...words];
   const trackRef = useRef<HTMLDivElement | null>(null);
   const hoveredRef = useRef(false);
+
+  const isDark =
+    settings.paletteId === 'noir-studio' || settings.colorBg.toLowerCase() === '#121212';
 
   // Scroll-reactive marquee: drifts smoothly and accelerates / flips with scroll direction
   useEffect(() => {
@@ -55,49 +59,76 @@ export default function HeroSection() {
   return (
     <section
       id="accueil"
-      className="relative flex min-h-screen flex-col justify-between bg-[var(--pf-bg)] pt-28 sm:pt-32"
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[var(--pf-bg)] pt-24 sm:pt-28"
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 py-10 sm:px-10 lg:px-16">
-        <div
-          className="animate-fade-soft mb-8 flex items-center gap-3 sm:mb-12"
-          style={{ animationDelay: '60ms' }}
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--pf-accent)] opacity-70" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--pf-accent)]" />
-          </span>
-          <span className="text-xs font-medium uppercase tracking-[0.22em] text-[var(--pf-muted)]">
-            {settings.roleLabel}
-          </span>
+      {/* Interactive Ink Pool Stage */}
+      <div className="relative flex flex-1 flex-col justify-between">
+        <InkPoolCanvas isDark={isDark} accentColor={settings.colorAccent} />
+
+        {/* Stacked uppercase typography centered over the Ink Pool */}
+        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-6 py-12 text-center sm:px-10 lg:px-16">
+          <div
+            className="animate-fade-soft mb-5 flex items-center gap-3 sm:mb-7"
+            style={{ animationDelay: '60ms' }}
+          >
+            <span className="h-[1px] w-6 bg-[var(--pf-fg)]/45" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--pf-fg)]/80">
+              {settings.roleLabel}
+            </span>
+            <span className="h-[1px] w-6 bg-[var(--pf-fg)]/45" />
+          </div>
+
+          <h1 className="font-[family-name:var(--font-heading)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[var(--pf-fg)]">
+            <span className="block text-[clamp(2.6rem,9.5vw,8.2rem)]">
+              <SplitLetterLine text={settings.firstName} baseDelayMs={120} letterStepMs={30} />
+            </span>
+            <span className="mt-1 block text-[clamp(2.6rem,9.5vw,8.2rem)]">
+              <SplitLetterLine text={settings.lastName} baseDelayMs={320} letterStepMs={30} />
+              <span
+                className="animate-fade-soft inline-block text-[var(--pf-accent)]"
+                style={{ animationDelay: '560ms' }}
+                aria-hidden="true"
+              >
+                .
+              </span>
+            </span>
+          </h1>
+
+          {/* Stacked uppercase subtitle lines */}
+          <div
+            className="animate-fade-soft mt-6 space-y-1 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--pf-fg)]/85 sm:mt-8 sm:text-sm"
+            style={{ animationDelay: '620ms' }}
+          >
+            <p>Design graphique &bull; UI/UX Design</p>
+            <p className="text-[var(--pf-muted)]">Création digitale &amp; Identité visuelle</p>
+          </div>
+
+          {/* Interactive ink / glitter hint */}
+          <p
+            className="animate-fade-soft mt-8 inline-flex items-center gap-2 rounded-full border border-[var(--pf-border)] bg-[var(--pf-bg)]/80 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--pf-fg)]/75 backdrop-blur-sm"
+            style={{ animationDelay: '760ms' }}
+          >
+            <span className="inline-block h-2 w-2 rounded-full bg-[var(--pf-accent)]" />
+            <span>
+              {isDark
+                ? "Bougez pour agiter les paillettes · Cliquez pour en déposer"
+                : "Bougez pour agiter l'encre · Cliquez pour en déposer"}
+            </span>
+          </p>
         </div>
 
-        <h1 className="font-[family-name:var(--font-heading)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[var(--pf-fg)]">
-          <span className="block text-[clamp(2.7rem,10.2vw,8.5rem)]">
-            <SplitLetterLine text={settings.firstName} baseDelayMs={120} letterStepMs={32} />
-          </span>
-          <span className="mt-1 block text-[clamp(2.7rem,10.2vw,8.5rem)] sm:ml-[10%] lg:ml-[14%]">
-            <SplitLetterLine text={settings.lastName} baseDelayMs={340} letterStepMs={32} />
-            <span
-              className="animate-fade-soft inline-block text-[var(--pf-accent)]"
-              style={{ animationDelay: '580ms' }}
-              aria-hidden="true"
-            >
-              .
-            </span>
-          </span>
-        </h1>
-
-        <div className="mt-14 grid grid-cols-1 items-end gap-10 md:mt-20 md:grid-cols-12">
+        {/* Bottom hero row: Scroll cue + short presentation */}
+        <div className="pointer-events-none relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-8 px-6 pb-8 sm:px-10 md:grid-cols-12 lg:px-16">
           <div
-            className="animate-fade-soft order-2 flex items-center gap-4 md:order-1 md:col-span-5"
-            style={{ animationDelay: '720ms' }}
+            className="animate-fade-soft pointer-events-auto order-2 flex items-center gap-4 md:order-1 md:col-span-5"
+            style={{ animationDelay: '800ms' }}
           >
             <a
               href="#a-propos"
               aria-label="Défiler vers la section À propos"
               className="group inline-flex items-center gap-4 text-xs font-medium uppercase tracking-[0.2em] text-[var(--pf-muted)] transition-colors hover:text-[var(--pf-fg)]"
             >
-              <span className="relative flex h-12 w-[1.5px] overflow-hidden bg-[var(--pf-border)]">
+              <span className="relative flex h-11 w-[1.5px] overflow-hidden bg-[var(--pf-border)]">
                 <span className="animate-scroll-line h-1/2 w-full bg-[var(--pf-accent)]" />
               </span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -107,8 +138,8 @@ export default function HeroSection() {
           </div>
 
           <p
-            className="animate-fade-soft order-1 max-w-xl text-base font-light leading-relaxed text-[var(--pf-fg)]/80 sm:text-lg md:order-2 md:col-span-7 md:justify-self-end md:text-xl"
-            style={{ animationDelay: '560ms' }}
+            className="animate-fade-soft order-1 max-w-xl text-sm font-light leading-relaxed text-[var(--pf-fg)]/80 sm:text-base md:order-2 md:col-span-7 md:justify-self-end md:text-right"
+            style={{ animationDelay: '700ms' }}
           >
             {settings.heroHeadline}
           </p>
@@ -117,8 +148,8 @@ export default function HeroSection() {
 
       {/* Scroll-reactive horizontal marquee */}
       <div
-        className="animate-fade-soft w-full overflow-hidden border-y border-[var(--pf-border)] bg-[var(--pf-bg)] py-5 sm:py-6"
-        style={{ animationDelay: '780ms' }}
+        className="animate-fade-soft relative z-10 w-full overflow-hidden border-y border-[var(--pf-border)] bg-[var(--pf-bg)] py-5 sm:py-6"
+        style={{ animationDelay: '840ms' }}
         onMouseEnter={() => {
           hoveredRef.current = true;
         }}
