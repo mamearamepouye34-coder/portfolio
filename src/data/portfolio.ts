@@ -96,9 +96,9 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
     ],
     fontHeading: 'Poppins',
     fontBody: 'Poppins',
-    paletteId: 'saumon-editorial',
-    colorBg: '#FFFFFF',
-    colorFg: '#171717',
+    paletteId: 'creme-editoriale',
+    colorBg: '#F3F3E9',
+    colorFg: '#111111',
     colorAccent: '#F28C82',
   },
 

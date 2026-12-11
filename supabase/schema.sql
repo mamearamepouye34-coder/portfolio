@@ -22,9 +22,9 @@ create table if not exists public.portfolio_settings (
   socials jsonb not null default '[{"label":"LinkedIn","url":"https://www.linkedin.com/"},{"label":"Behance","url":"https://www.behance.net/"},{"label":"Instagram","url":"https://www.instagram.com/"}]'::jsonb,
   font_heading text not null default 'Poppins',
   font_body text not null default 'Poppins',
-  palette_id text not null default 'saumon-editorial',
-  color_bg text not null default '#FFFFFF',
-  color_fg text not null default '#171717',
+  palette_id text not null default 'creme-editoriale',
+  color_bg text not null default '#F3F3E9',
+  color_fg text not null default '#111111',
   color_accent text not null default '#F28C82',
   updated_at timestamptz not null default now()
 );

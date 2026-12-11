@@ -13,7 +13,10 @@ export default function HeroSection() {
   const hoveredRef = useRef(false);
 
   const isDark =
-    settings.paletteId === 'noir-studio' || settings.colorBg.toLowerCase() === '#121212';
+    settings.paletteId === 'nuit-champagne' ||
+    settings.paletteId === 'noir-studio' ||
+    settings.colorBg.toLowerCase() === '#0f0f11' ||
+    settings.colorBg.toLowerCase() === '#121212';
 
   // Scroll-reactive marquee: drifts smoothly and accelerates / flips with scroll direction
   useEffect(() => {

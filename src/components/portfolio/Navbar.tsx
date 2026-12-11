@@ -10,23 +10,27 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#accueil');
 
-  const isDark = settings.paletteId === 'noir-studio' || settings.colorBg.toLowerCase() === '#121212';
+  const isDark =
+    settings.paletteId === 'nuit-champagne' ||
+    settings.paletteId === 'noir-studio' ||
+    settings.colorBg.toLowerCase() === '#0f0f11' ||
+    settings.colorBg.toLowerCase() === '#121212';
 
   const toggleTheme = () => {
     const apply = () => {
       if (isDark) {
         void updateSettings({
-          paletteId: 'saumon-editorial',
-          colorBg: '#FFFFFF',
-          colorFg: '#171717',
+          paletteId: 'creme-editoriale',
+          colorBg: '#F3F3E9',
+          colorFg: '#111111',
           colorAccent: '#F28C82',
         });
       } else {
         void updateSettings({
-          paletteId: 'noir-studio',
-          colorBg: '#121212',
-          colorFg: '#F5F5F4',
-          colorAccent: '#F28C82',
+          paletteId: 'nuit-champagne',
+          colorBg: '#0F0F11',
+          colorFg: '#E9E9E6',
+          colorAccent: '#F1D9A8',
         });
       }
     };

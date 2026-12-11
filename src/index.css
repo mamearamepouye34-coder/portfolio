@@ -11,12 +11,12 @@
 }
 
 :root {
-  --pf-bg: #ffffff;
-  --pf-fg: #171717;
+  --pf-bg: #f3f3e9;
+  --pf-fg: #111111;
   --pf-accent: #f28c82;
-  --pf-accent-fg: #171717;
-  --pf-border: rgba(23, 23, 23, 0.12);
-  --pf-muted: rgba(23, 23, 23, 0.62);
+  --pf-accent-fg: #111111;
+  --pf-border: rgba(17, 17, 17, 0.14);
+  --pf-muted: rgba(17, 17, 17, 0.62);
 
   --background: var(--pf-bg);
   --foreground: var(--pf-fg);
