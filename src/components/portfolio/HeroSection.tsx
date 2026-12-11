@@ -1,11 +1,56 @@
+import { useEffect, useRef } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { SplitLetterLine } from './AnimatedText';
+import { prefersReducedMotion } from './useScrollMotion';
 
 export default function HeroSection() {
   const { state } = usePortfolio();
   const { settings } = state;
   const words = settings.marqueeWords.length > 0 ? settings.marqueeWords : ['DESIGN GRAPHIQUE'];
   const marqueeTrack = [...words, ...words, ...words, ...words];
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const hoveredRef = useRef(false);
+
+  // Scroll-reactive marquee: drifts smoothly and accelerates / flips with scroll direction
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const track = trackRef.current;
+    if (!track) return;
+
+    let x = 0;
+    let lastScrollY = window.scrollY;
+    let boost = 0;
+    let dir = 1;
+    let rafId = 0;
+
+    const tick = () => {
+      const y = window.scrollY;
+      const dy = y - lastScrollY;
+      lastScrollY = y;
+
+      if (Math.abs(dy) > 0.5) {
+        dir = dy > 0 ? 1 : -1;
+      }
+
+      boost += (Math.min(Math.abs(dy), 80) * 0.22 - boost) * 0.1;
+
+      if (!hoveredRef.current) {
+        x -= (0.65 + boost) * dir;
+      }
+
+      const half = track.scrollWidth / 2;
+      if (half > 0) {
+        if (-x >= half) x += half;
+        if (x > 0) x -= half;
+      }
+
+      track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [words.length]);
 
   return (
     <section
@@ -70,11 +115,18 @@ export default function HeroSection() {
         </div>
       </div>
 
+      {/* Scroll-reactive horizontal marquee */}
       <div
         className="animate-fade-soft w-full overflow-hidden border-y border-[var(--pf-border)] bg-[var(--pf-bg)] py-5 sm:py-6"
         style={{ animationDelay: '780ms' }}
+        onMouseEnter={() => {
+          hoveredRef.current = true;
+        }}
+        onMouseLeave={() => {
+          hoveredRef.current = false;
+        }}
       >
-        <div className="animate-marquee items-center">
+        <div ref={trackRef} className="flex w-max items-center will-change-transform">
           {marqueeTrack.map((word, index) => (
             <div key={`${word}-${index}`} className="flex items-center">
               <span className="px-6 font-[family-name:var(--font-heading)] text-sm font-bold uppercase tracking-[0.22em] text-[var(--pf-fg)] sm:px-8 sm:text-base">

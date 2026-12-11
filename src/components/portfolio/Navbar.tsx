@@ -1,14 +1,45 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { PORTFOLIO_NAVIGATION } from '../../data/portfolio';
 
 export default function Navbar() {
-  const { state } = usePortfolio();
+  const { state, updateSettings } = usePortfolio();
   const { settings } = state;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#accueil');
+
+  const isDark = settings.paletteId === 'noir-studio' || settings.colorBg.toLowerCase() === '#121212';
+
+  const toggleTheme = () => {
+    const apply = () => {
+      if (isDark) {
+        void updateSettings({
+          paletteId: 'saumon-editorial',
+          colorBg: '#FFFFFF',
+          colorFg: '#171717',
+          colorAccent: '#F28C82',
+        });
+      } else {
+        void updateSettings({
+          paletteId: 'noir-studio',
+          colorBg: '#121212',
+          colorFg: '#F5F5F4',
+          colorAccent: '#F28C82',
+        });
+      }
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+    if (typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(apply);
+    } else {
+      apply();
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,35 +91,53 @@ export default function Navbar() {
             <span>{fullName}</span>
           </a>
 
-          <nav aria-label="Navigation principale" className="hidden items-center gap-10 md:flex">
-            {PORTFOLIO_NAVIGATION.map((item) => {
-              const isActive = activeSection === item.href;
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="group relative py-1 text-xs font-medium uppercase tracking-[0.18em] text-[var(--pf-fg)]/80 transition-colors duration-300 hover:text-[var(--pf-fg)]"
-                >
-                  <span>{item.label}</span>
-                  <span
-                    className={`absolute bottom-0 left-0 h-[1.5px] bg-[var(--pf-accent)] transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                    }`}
-                  />
-                </a>
-              );
-            })}
-          </nav>
+          <div className="flex items-center gap-4 md:gap-8">
+            <nav aria-label="Navigation principale" className="hidden items-center gap-10 md:flex">
+              {PORTFOLIO_NAVIGATION.map((item) => {
+                const isActive = activeSection === item.href;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="group relative py-1 text-xs font-medium uppercase tracking-[0.18em] text-[var(--pf-fg)]/80 transition-colors duration-300 hover:text-[var(--pf-fg)]"
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      className={`absolute bottom-0 left-0 h-[1.5px] bg-[var(--pf-accent)] transition-all duration-300 ${
+                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                      }`}
+                    />
+                  </a>
+                );
+              })}
+            </nav>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--pf-border)] text-[var(--pf-fg)] transition-colors hover:border-[var(--pf-accent)] hover:bg-[var(--pf-accent)]/15 md:hidden"
-          >
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+            {/* Discreet Light / Dark toggle keeping #F28C82 accent */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Passer au mode clair' : 'Passer au mode sombre'}
+              title={isDark ? 'Mode clair' : 'Mode sombre'}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--pf-border)] px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--pf-fg)] transition-colors hover:border-[var(--pf-accent)] hover:bg-[var(--pf-accent)]/15"
+            >
+              {isDark ? (
+                <Sun className="h-3.5 w-3.5 text-[var(--pf-accent)]" />
+              ) : (
+                <Moon className="h-3.5 w-3.5 text-[var(--pf-accent)]" />
+              )}
+              <span className="hidden sm:inline">{isDark ? 'Clair' : 'Sombre'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--pf-border)] text-[var(--pf-fg)] transition-colors hover:border-[var(--pf-accent)] hover:bg-[var(--pf-accent)]/15 md:hidden"
+            >
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </header>
 

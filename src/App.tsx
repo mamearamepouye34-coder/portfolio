@@ -6,6 +6,7 @@ import CustomCursor from './components/portfolio/CustomCursor';
 import ExpertisesSection from './components/portfolio/ExpertisesSection';
 import HeroSection from './components/portfolio/HeroSection';
 import ImmersiveQuoteSection from './components/portfolio/ImmersiveQuoteSection';
+import LoaderScreen from './components/portfolio/LoaderScreen';
 import Navbar from './components/portfolio/Navbar';
 import ProjectModal from './components/portfolio/ProjectModal';
 import ProjectsSection from './components/portfolio/ProjectsSection';
@@ -18,6 +19,7 @@ function PortfolioHome() {
 
   return (
     <div className="min-h-screen bg-[var(--pf-bg)] text-[var(--pf-fg)]">
+      <LoaderScreen />
       <CustomCursor />
       <Navbar />
 

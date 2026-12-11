@@ -3,15 +3,19 @@ import { prefersReducedMotion } from './useScrollMotion';
 
 type CursorMode = 'default' | 'link' | 'project' | 'accent-area';
 
+const TRAIL_COUNT = 6;
+
 /**
- * Discreet desktop-only editorial cursor adapting to active portfolio theme colors.
+ * Liquid gooey trailing cursor in #F28C82 / #171717 inspired by editorial ink physics.
+ * Active only on fine pointer desktop devices; respects reduced motion.
  */
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [mode, setMode] = useState<CursorMode>('default');
   const dotRef = useRef<HTMLDivElement | null>(null);
-  const ringRef = useRef<HTMLDivElement | null>(null);
+  const pillRef = useRef<HTMLDivElement | null>(null);
+  const circlesRef = useRef<Array<SVGCircleElement | null>>([]);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -24,19 +28,46 @@ export default function CustomCursor() {
 
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
+    let pressScale = 0;
+
+    const trail = Array.from({ length: TRAIL_COUNT }, () => ({
+      x: mouseX,
+      y: mouseY,
+    }));
+
     let rafId = 0;
 
     const tick = () => {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
+      pressScale *= 0.85;
+
+      // Head follows mouse smoothly; subsequent drops follow predecessor
+      trail[0].x += (mouseX - trail[0].x) * 0.28;
+      trail[0].y += (mouseY - trail[0].y) * 0.28;
+
+      for (let i = 1; i < TRAIL_COUNT; i++) {
+        const prev = trail[i - 1];
+        const curr = trail[i];
+        const ease = 0.26 - i * 0.025;
+        curr.x += (prev.x - curr.x) * ease;
+        curr.y += (prev.y - curr.y) * ease;
+      }
 
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
       }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+
+      if (pillRef.current) {
+        pillRef.current.style.transform = `translate3d(${trail[0].x}px, ${trail[0].y}px, 0) translate(-50%, -50%)`;
+      }
+
+      for (let i = 0; i < TRAIL_COUNT; i++) {
+        const el = circlesRef.current[i];
+        if (!el) continue;
+        el.setAttribute('cx', trail[i].x.toFixed(1));
+        el.setAttribute('cy', trail[i].y.toFixed(1));
+        const baseR = 11 - i * 1.45;
+        const r = Math.max(2, baseR + (i === 0 ? pressScale * 6 : 0));
+        el.setAttribute('r', r.toFixed(2));
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -70,11 +101,15 @@ export default function CustomCursor() {
       setMode('default');
     };
 
+    const handleDown = () => {
+      pressScale = 1;
+    };
     const handleLeave = () => setVisible(false);
     const handleEnter = () => setVisible(true);
 
     rafId = window.requestAnimationFrame(tick);
     window.addEventListener('mousemove', handleMove, { passive: true });
+    window.addEventListener('mousedown', handleDown, { passive: true });
     document.addEventListener('mouseleave', handleLeave);
     document.addEventListener('mouseenter', handleEnter);
 
@@ -82,6 +117,7 @@ export default function CustomCursor() {
       document.body.classList.remove('has-custom-cursor');
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', handleMove);
+      window.removeEventListener('mousedown', handleDown);
       document.removeEventListener('mouseleave', handleLeave);
       document.removeEventListener('mouseenter', handleEnter);
     };
@@ -99,34 +135,69 @@ export default function CustomCursor() {
       className="pointer-events-none fixed inset-0 z-[90] transition-opacity duration-300"
       style={{ opacity: visible ? 1 : 0 }}
     >
+      {/* Liquid gooey trail */}
+      <svg
+        className="fixed inset-0 h-screen w-screen transition-opacity duration-300"
+        style={{
+          opacity: isProject ? 0 : isAccentSurface ? 0.55 : 0.72,
+        }}
+      >
+        <defs>
+          <filter id="cursor-goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"
+              result="goo"
+            />
+          </filter>
+        </defs>
+        <g
+          filter="url(#cursor-goo)"
+          fill={isAccentSurface ? 'var(--pf-accent-fg)' : 'var(--pf-accent)'}
+        >
+          {Array.from({ length: TRAIL_COUNT }).map((_, i) => (
+            <circle
+              key={i}
+              ref={(el) => {
+                circlesRef.current[i] = el;
+              }}
+              cx={-100}
+              cy={-100}
+              r={10}
+            />
+          ))}
+        </g>
+      </svg>
+
+      {/* Precision center dot */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 rounded-full transition-all duration-200"
         style={{
-          width: isProject ? '0px' : isLink ? '6px' : '7px',
-          height: isProject ? '0px' : isLink ? '6px' : '7px',
+          width: isProject ? '0px' : isLink ? '7px' : '5px',
+          height: isProject ? '0px' : isLink ? '7px' : '5px',
           backgroundColor: isAccentSurface ? 'var(--pf-accent-fg)' : 'var(--pf-fg)',
           opacity: isProject ? 0 : 1,
         }}
       />
 
+      {/* Project hover pill ("Voir") */}
       <div
-        ref={ringRef}
-        className="fixed top-0 left-0 flex items-center justify-center rounded-full transition-[width,height,background-color,border-color] duration-300"
+        ref={pillRef}
+        className="fixed top-0 left-0 flex items-center justify-center rounded-full transition-[width,height,opacity,background-color] duration-300"
         style={{
           transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-          width: isProject ? '88px' : isLink ? '46px' : '30px',
-          height: isProject ? '88px' : isLink ? '46px' : '30px',
-          backgroundColor: isProject
-            ? 'var(--pf-accent)'
-            : isLink
-              ? 'color-mix(in srgb, var(--pf-accent) 18%, transparent)'
-              : 'transparent',
+          width: isProject ? '86px' : isLink ? '42px' : '0px',
+          height: isProject ? '86px' : isLink ? '42px' : '0px',
+          opacity: isProject || isLink ? 1 : 0,
+          backgroundColor: isProject ? 'var(--pf-accent)' : 'transparent',
           border: isProject
             ? '1px solid var(--pf-accent)'
-            : isAccentSurface
-              ? '1.5px solid var(--pf-accent-fg)'
-              : '1.5px solid var(--pf-accent)',
+            : isLink
+              ? '1.5px solid var(--pf-fg)'
+              : 'none',
         }}
       >
         {isProject && (
