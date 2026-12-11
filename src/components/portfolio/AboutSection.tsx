@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { Download } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { downloadFile } from '../../lib/downloadFile';
 import { ScrollScrubPhrase, SplitWordReveal } from './AnimatedText';
 import { useInViewReveal, useParallax } from './useScrollMotion';
 import VisualSlot from './VisualSlot';
@@ -114,6 +115,10 @@ export default function AboutSection() {
                     download="CV-Mame-Arame-Pouye.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                      e.preventDefault();
+                      void downloadFile(settings.cvUrl, 'CV-Mame-Arame-Pouye.pdf');
+                    }}
                     className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[var(--pf-fg)] bg-[var(--pf-fg)] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pf-bg)] transition-colors duration-300 hover:border-[var(--pf-accent)] hover:text-[var(--pf-accent-fg)]"
                   >
                     <span

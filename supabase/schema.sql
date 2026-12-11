@@ -142,6 +142,11 @@ alter table public.portfolio_settings enable row level security;
 alter table public.portfolio_projects enable row level security;
 alter table public.portfolio_expertises enable row level security;
 
+-- Droits d'accès SQL pour les rôles Supabase (anon = visiteurs, authenticated = admin)
+grant usage on schema public to anon, authenticated;
+grant select on public.portfolio_settings, public.portfolio_projects, public.portfolio_expertises to anon;
+grant all on public.portfolio_settings, public.portfolio_projects, public.portfolio_expertises to authenticated;
+
 -- Lecture publique
 drop policy if exists "Lecture publique settings" on public.portfolio_settings;
 create policy "Lecture publique settings"

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Check, Copy, Download } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { downloadFile } from '../../lib/downloadFile';
 import { SplitWordReveal } from './AnimatedText';
 
 export default function ContactSection() {
@@ -81,6 +82,10 @@ export default function ContactSection() {
                 download="CV-Mame-Arame-Pouye.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                  e.preventDefault();
+                  void downloadFile(settings.cvUrl, 'CV-Mame-Arame-Pouye.pdf');
+                }}
                 className="group inline-flex items-center gap-3 rounded-full border border-[var(--pf-border)] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pf-fg)] transition-colors duration-300 hover:border-[var(--pf-accent)] hover:bg-[var(--pf-accent)] hover:text-[var(--pf-accent-fg)]"
               >
                 <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
