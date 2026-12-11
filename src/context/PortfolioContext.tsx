@@ -29,7 +29,7 @@ interface PortfolioContextValue {
   deleteProject: (id: string) => Promise<void>;
   saveExpertise: (expertise: { id?: string; title: string; tag: string; sortOrder: number }) => Promise<void>;
   deleteExpertise: (id: string) => Promise<void>;
-  uploadMedia: (file: File, folder: 'portrait' | 'projects') => Promise<string>;
+  uploadMedia: (file: File, folder: 'portrait' | 'projects' | 'cv') => Promise<string>;
   resetLocalPreview: () => void;
 }
 
@@ -134,6 +134,8 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
             bioParagraphs: (row.bio_paragraphs as string[]) ?? d.bioParagraphs,
             portraitImage: (row.portrait_image as string) ?? d.portraitImage,
             portraitCaption: (row.portrait_caption as string) ?? d.portraitCaption,
+            cvUrl: (row.cv_url as string) ?? d.cvUrl,
+            cvLabel: (row.cv_label as string) ?? d.cvLabel,
             statementQuote: (row.statement_quote as string) ?? d.statementQuote,
             contactHeadline: (row.contact_headline as string) ?? d.contactHeadline,
             contactEmail: (row.contact_email as string) ?? d.contactEmail,
@@ -251,6 +253,8 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         bio_paragraphs: merged.bioParagraphs,
         portrait_image: merged.portraitImage,
         portrait_caption: merged.portraitCaption,
+        cv_url: merged.cvUrl,
+        cv_label: merged.cvLabel,
         statement_quote: merged.statementQuote,
         contact_headline: merged.contactHeadline,
         contact_email: merged.contactEmail,
@@ -386,7 +390,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const uploadMedia = useCallback(
-    async (file: File, folder: 'portrait' | 'projects'): Promise<string> => {
+    async (file: File, folder: 'portrait' | 'projects' | 'cv'): Promise<string> => {
       if (!supabase) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();

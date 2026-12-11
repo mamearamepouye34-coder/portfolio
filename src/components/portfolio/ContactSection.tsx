@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Download } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { SplitWordReveal } from './AnimatedText';
 
@@ -74,7 +74,20 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-4">
+            {settings.cvUrl && (
+              <a
+                href={settings.cvUrl}
+                download="CV-Mame-Arame-Pouye.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 rounded-full border border-[var(--pf-border)] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pf-fg)] transition-colors duration-300 hover:border-[var(--pf-accent)] hover:bg-[var(--pf-accent)] hover:text-[var(--pf-accent-fg)]"
+              >
+                <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                <span>{settings.cvLabel || 'Télécharger mon CV'}</span>
+              </a>
+            )}
+
             <a
               href={`mailto:${settings.contactEmail}`}
               className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[var(--pf-fg)] bg-[var(--pf-fg)] px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--pf-bg)] transition-colors duration-300 hover:border-[var(--pf-accent)] hover:text-[var(--pf-accent-fg)]"

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Download } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { ScrollScrubPhrase, SplitWordReveal } from './AnimatedText';
 import { useInViewReveal, useParallax } from './useScrollMotion';
@@ -8,6 +10,7 @@ export default function AboutSection() {
   const { settings } = state;
   const { ref: parallaxRef, offset } = useParallax<HTMLDivElement>(26);
   const { ref: bioRef, isVisible: bioVisible } = useInViewReveal<HTMLDivElement>(0.2);
+  const [cvNotice, setCvNotice] = useState(false);
 
   return (
     <section
@@ -99,16 +102,56 @@ export default function AboutSection() {
               ))}
 
               <div
-                className="flex items-center gap-4 pt-4 transition-all duration-700"
+                className="flex flex-wrap items-center gap-5 pt-4 transition-all duration-700"
                 style={{
                   transitionDelay: '380ms',
                   opacity: bioVisible ? 1 : 0,
                 }}
               >
-                <span className="inline-block h-3 w-3 rounded-full bg-[var(--pf-accent)]" />
-                <span className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--pf-muted)]">
-                  Design graphique &bull; Digital &bull; Expériences visuelles
-                </span>
+                {settings.cvUrl ? (
+                  <a
+                    href={settings.cvUrl}
+                    download="CV-Mame-Arame-Pouye.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[var(--pf-fg)] bg-[var(--pf-fg)] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pf-bg)] transition-colors duration-300 hover:border-[var(--pf-accent)] hover:text-[var(--pf-accent-fg)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-y-full bg-[var(--pf-accent)] transition-transform duration-500 group-hover:translate-y-0"
+                      style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+                    />
+                    <Download className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                    <span className="relative z-10">
+                      {settings.cvLabel || 'Télécharger mon CV'}
+                    </span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCvNotice(true);
+                      window.setTimeout(() => setCvNotice(false), 3000);
+                    }}
+                    className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[var(--pf-fg)] bg-[var(--pf-fg)] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pf-bg)] transition-colors duration-300 hover:border-[var(--pf-accent)] hover:text-[var(--pf-accent-fg)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-y-full bg-[var(--pf-accent)] transition-transform duration-500 group-hover:translate-y-0"
+                      style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+                    />
+                    <Download className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                    <span className="relative z-10">
+                      {settings.cvLabel || 'Télécharger mon CV'}
+                    </span>
+                  </button>
+                )}
+
+                {cvNotice && (
+                  <span className="text-xs text-[var(--pf-muted)]">
+                    Importez votre CV dans l&apos;espace Admin (/admin).
+                  </span>
+                )}
               </div>
             </div>
           </div>

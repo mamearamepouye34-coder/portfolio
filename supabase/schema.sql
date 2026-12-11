@@ -15,6 +15,8 @@ create table if not exists public.portfolio_settings (
   bio_paragraphs jsonb not null default '["Actuellement assistante digitale en formation, je développe un regard transversal entre design graphique, communication visuelle et expériences numériques.", "J''accorde une attention particulière à la clarté des compositions, à la force typographique et à la cohérence de chaque univers de marque."]'::jsonb,
   portrait_image text not null default '/images/portrait.jpg',
   portrait_caption text not null default 'Mame Arame Pouye',
+  cv_url text not null default '',
+  cv_label text not null default 'Télécharger mon CV',
   statement_quote text not null default 'Je transforme les idées en expériences visuelles.',
   contact_headline text not null default 'Un projet en tête ? Parlons-en.',
   contact_email text not null default 'mamearamepouye34@gmail.com',

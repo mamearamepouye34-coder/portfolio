@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Upload } from 'lucide-react';
+import { ExternalLink, FileText, Trash2, Upload } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 
 interface ProfileManagerProps {
@@ -12,6 +12,7 @@ export default function ProfileManager({ onFeedback }: ProfileManagerProps) {
   const [marqueeText, setMarqueeText] = useState(state.settings.marqueeWords.join(' | '));
   const [saving, setSaving] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [uploadingCv, setUploadingCv] = useState(false);
 
   useEffect(() => {
     setForm(state.settings);
@@ -31,6 +32,23 @@ export default function ProfileManager({ onFeedback }: ProfileManagerProps) {
       onFeedback(err instanceof Error ? err.message : 'Erreur lors du téléversement.', true);
     } finally {
       setUploadingPhoto(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleCvUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingCv(true);
+    try {
+      const url = await uploadMedia(file, 'cv');
+      setForm((prev) => ({ ...prev, cvUrl: url }));
+      await updateSettings({ cvUrl: url });
+      onFeedback('CV importé et enregistré avec succès.');
+    } catch (err) {
+      onFeedback(err instanceof Error ? err.message : 'Erreur lors du téléversement du CV.', true);
+    } finally {
+      setUploadingCv(false);
       e.target.value = '';
     }
   };
@@ -106,6 +124,82 @@ export default function ProfileManager({ onFeedback }: ProfileManagerProps) {
               onChange={(e) => setForm({ ...form, portraitImage: e.target.value })}
               placeholder="/images/portrait.jpg ou URL"
               className="flex-1 border border-[var(--pf-border)] bg-transparent px-3.5 py-2 text-xs focus:border-[var(--pf-accent)] focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Identity & Texts */}
+      {/* CV (PDF) uploader */}
+      <div className="flex flex-col gap-5 border border-[var(--pf-border)] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <FileText className="h-5 w-5 text-[var(--pf-accent)]" />
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--pf-accent)]">
+                Curriculum Vitae (CV)
+              </p>
+              <p className="text-xs text-[var(--pf-muted)]">
+                Importez votre CV au format PDF (ou collez un lien Google Drive / externe).
+              </p>
+            </div>
+          </div>
+
+          {form.cvUrl && (
+            <div className="flex items-center gap-2">
+              <a
+                href={form.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-[var(--pf-border)] px-3 py-1.5 text-xs font-medium hover:border-[var(--pf-accent)]"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>Aperçu</span>
+              </a>
+              <button
+                type="button"
+                onClick={async () => {
+                  setForm((prev) => ({ ...prev, cvUrl: '' }));
+                  await updateSettings({ cvUrl: '' });
+                  onFeedback('CV retiré.');
+                }}
+                className="inline-flex items-center gap-1.5 border border-[var(--pf-border)] px-3 py-1.5 text-xs text-red-600 hover:border-red-600"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>Retirer</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+          <div className="flex flex-col gap-3 sm:flex-row md:col-span-8">
+            <label className="inline-flex cursor-pointer items-center justify-center gap-2 bg-[var(--pf-fg)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--pf-bg)] transition-colors hover:bg-[var(--pf-accent)] hover:text-[var(--pf-accent-fg)]">
+              <Upload className="h-3.5 w-3.5" />
+              <span>{uploadingCv ? 'Envoi...' : 'Importer un CV (PDF)'}</span>
+              <input
+                type="file"
+                accept=".pdf,application/pdf,.doc,.docx"
+                className="hidden"
+                onChange={(e) => void handleCvUpload(e)}
+              />
+            </label>
+            <input
+              type="text"
+              value={form.cvUrl}
+              onChange={(e) => setForm({ ...form, cvUrl: e.target.value })}
+              placeholder="Lien du CV (rempli automatiquement après import)"
+              className="flex-1 border border-[var(--pf-border)] bg-transparent px-3.5 py-2 text-xs focus:border-[var(--pf-accent)] focus:outline-none"
+            />
+          </div>
+
+          <div className="md:col-span-4">
+            <input
+              type="text"
+              value={form.cvLabel}
+              onChange={(e) => setForm({ ...form, cvLabel: e.target.value })}
+              placeholder="Libellé du bouton (ex: Télécharger mon CV)"
+              className="w-full border border-[var(--pf-border)] bg-transparent px-3.5 py-2.5 text-xs focus:border-[var(--pf-accent)] focus:outline-none"
             />
           </div>
         </div>

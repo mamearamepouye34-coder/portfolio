@@ -43,6 +43,8 @@ export interface PortfolioSettings {
   bioParagraphs: string[];
   portraitImage: string;
   portraitCaption: string;
+  cvUrl: string;
+  cvLabel: string;
   statementQuote: string;
   contactHeadline: string;
   contactEmail: string;
@@ -85,6 +87,8 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
     ],
     portraitImage: '/images/portrait.jpg',
     portraitCaption: 'Mame Arame Pouye',
+    cvUrl: '',
+    cvLabel: 'Télécharger mon CV',
     statementQuote: 'Je transforme les idées en expériences visuelles.',
     contactHeadline: 'Un projet en tête ? Parlons-en.',
     contactEmail: 'mamearamepouye34@gmail.com',
