@@ -81,7 +81,7 @@ export default function HeroSection() {
             <span className="h-[1px] w-6 bg-[var(--pf-fg)]/45" />
           </div>
 
-          <h1 className="font-[family-name:var(--font-heading)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[var(--pf-display)]">
+          <h1 className="font-[family-name:var(--font-heading)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[var(--pf-fg)]">
             <span className="block text-[clamp(2.6rem,9.5vw,8.2rem)]">
               <SplitLetterLine text={settings.firstName} baseDelayMs={120} letterStepMs={30} />
             </span>
