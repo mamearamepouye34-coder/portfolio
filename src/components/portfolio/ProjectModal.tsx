@@ -92,7 +92,7 @@ export default function ProjectModal({
         <div className="px-6 py-10 sm:px-10 sm:py-14">
           <h2
             id="project-modal-title"
-            className="font-[family-name:var(--font-heading)] text-[clamp(2.2rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-[var(--pf-fg)]"
+            className="font-[family-name:var(--font-heading)] text-[clamp(2.2rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-[var(--pf-display)]"
           >
             {project.title}
           </h2>

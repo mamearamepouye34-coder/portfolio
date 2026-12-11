@@ -48,7 +48,7 @@ export default function ExpertisesSection() {
                 <span className="font-[family-name:var(--font-heading)] text-xs font-bold tracking-[0.2em] text-[var(--pf-accent)] sm:text-sm">
                   {item.index}
                 </span>
-                <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.75rem,4.8vw,4.25rem)] font-bold leading-none tracking-[-0.03em] text-[var(--pf-fg)] transition-colors duration-300 group-hover:text-[var(--pf-accent)]">
+                <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.75rem,4.8vw,4.25rem)] font-bold leading-none tracking-[-0.03em] text-[var(--pf-display)] transition-colors duration-300 group-hover:text-[var(--pf-fg)]">
                   {item.title}
                 </h2>
               </div>

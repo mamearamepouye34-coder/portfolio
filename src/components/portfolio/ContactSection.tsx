@@ -37,7 +37,7 @@ export default function ContactSection() {
         <SplitWordReveal
           as="h2"
           text={settings.contactHeadline}
-          className="max-w-5xl font-[family-name:var(--font-heading)] text-[clamp(2.5rem,7vw,6.2rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-[var(--pf-fg)]"
+          className="max-w-5xl font-[family-name:var(--font-heading)] text-[clamp(2.5rem,7vw,6.2rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-[var(--pf-display)]"
         />
 
         <div className="mt-14 flex flex-col justify-between gap-10 border-y border-[var(--pf-border)] py-12 md:mt-20 md:flex-row md:items-center">

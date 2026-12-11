@@ -210,8 +210,10 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     const accentFg = getContrastForeground(settings.colorAccent);
 
+    const isDarkBg = getContrastForeground(settings.colorBg) === '#FFFFFF';
     root.style.setProperty('--pf-bg', settings.colorBg);
     root.style.setProperty('--pf-fg', settings.colorFg);
+    root.style.setProperty('--pf-display', isDarkBg ? '#F05252' : '#D92D20');
     root.style.setProperty('--pf-accent', settings.colorAccent);
     root.style.setProperty('--pf-accent-fg', accentFg);
     root.style.setProperty('--pf-border', hexToRgba(settings.colorFg, 0.12));

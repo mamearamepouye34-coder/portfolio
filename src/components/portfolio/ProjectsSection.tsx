@@ -95,7 +95,7 @@ function ProjectCard({
                   {project.category}
                 </span>
               </div>
-              <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold tracking-[-0.02em] text-[var(--pf-fg)] transition-colors duration-300 group-hover:text-[var(--pf-accent)] sm:text-3xl">
+              <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold tracking-[-0.02em] text-[var(--pf-display)] transition-colors duration-300 group-hover:text-[var(--pf-fg)] sm:text-3xl">
                 {project.title}
               </h3>
               <p className="mt-2 max-w-md text-sm font-light leading-relaxed text-[var(--pf-fg)]/75 sm:text-base">
@@ -137,7 +137,7 @@ export default function ProjectsSection({ onSelectProject }: ProjectsSectionProp
             <SplitWordReveal
               as="h2"
               text="Univers & réalisations"
-              className="font-[family-name:var(--font-heading)] text-[clamp(2.2rem,5.5vw,4.8rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-[var(--pf-fg)]"
+              className="font-[family-name:var(--font-heading)] text-[clamp(2.2rem,5.5vw,4.8rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-[var(--pf-display)]"
             />
           </div>
 

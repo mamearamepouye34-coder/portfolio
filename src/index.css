@@ -13,6 +13,7 @@
 :root {
   --pf-bg: #f3f3e9;
   --pf-fg: #111111;
+  --pf-display: #d92d20;
   --pf-accent: #f28c82;
   --pf-accent-fg: #111111;
   --pf-border: rgba(17, 17, 17, 0.14);
