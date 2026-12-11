@@ -17,7 +17,7 @@ import {
 import { FONT_OPTIONS, getContrastForeground, hexToRgba } from '../data/themes';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
-const LOCAL_STORAGE_KEY = 'mame_arame_portfolio_state_v2';
+const LOCAL_STORAGE_KEY = 'mame_arame_portfolio_state_v3';
 
 interface PortfolioContextValue {
   state: PortfolioState;

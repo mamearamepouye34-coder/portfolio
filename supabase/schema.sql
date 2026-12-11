@@ -25,7 +25,7 @@ create table if not exists public.portfolio_settings (
   palette_id text not null default 'creme-editoriale',
   color_bg text not null default '#F3F3E9',
   color_fg text not null default '#111111',
-  color_accent text not null default '#F28C82',
+  color_accent text not null default '#D92D20',
   updated_at timestamptz not null default now()
 );
 

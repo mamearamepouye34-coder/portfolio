@@ -99,7 +99,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
     paletteId: 'creme-editoriale',
     colorBg: '#F3F3E9',
     colorFg: '#111111',
-    colorAccent: '#F28C82',
+    colorAccent: '#D92D20',
   },
 
   expertises: [

@@ -18,18 +18,18 @@ export const COLOR_PALETTES: ColorPalette[] = [
   {
     id: 'creme-editoriale',
     name: 'Crème Éditoriale',
-    description: 'Papier crème #F3F3E9, encre #111111 et accent saumon',
+    description: 'Papier crème #F3F3E9, encre #111111 et rouge éditorial #D92D20',
     bg: '#F3F3E9',
     fg: '#111111',
-    accent: '#F28C82',
+    accent: '#D92D20',
   },
   {
     id: 'papier-encre',
     name: 'Papier & Encre',
-    description: 'Gris papier #E9E9E6, encre #111111 et accent saumon',
+    description: 'Gris papier #E9E9E6, encre #111111 et rouge #D92D20',
     bg: '#E9E9E6',
     fg: '#111111',
-    accent: '#F28C82',
+    accent: '#D92D20',
   },
   {
     id: 'papier-encre-mono',
