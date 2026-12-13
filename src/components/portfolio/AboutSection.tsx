@@ -29,7 +29,7 @@ export default function AboutSection() {
         <div className="mb-16 max-w-5xl sm:mb-24">
           <ScrollScrubPhrase
             text={settings.aboutStatement}
-            className="font-[family-name:var(--font-heading)] text-[clamp(1.85rem,4.5vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--pf-display)]"
+            className="font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.4vw,2.9rem)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--pf-display)]"
           />
         </div>
 
