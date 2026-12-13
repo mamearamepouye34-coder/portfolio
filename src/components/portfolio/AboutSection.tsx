@@ -77,35 +77,67 @@ export default function AboutSection() {
           </div>
 
           <div ref={bioRef} className="lg:col-span-6 lg:col-start-7">
-            <div className="max-w-xl space-y-7">
-              {settings.bioParagraphs[0] && (
-                <SplitWordReveal
-                  as="p"
-                  text={settings.bioParagraphs[0]}
-                  className="text-lg font-normal leading-[1.65] text-[var(--pf-fg)] sm:text-xl"
-                  delayStepMs={18}
-                />
-              )}
+            <div className="max-w-xl space-y-6">
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-6 bg-[var(--pf-accent)]" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--pf-accent)]">
+                  Qui suis-je ?
+                </span>
+              </div>
 
-              {settings.bioParagraphs.slice(1).map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="text-base font-light leading-[1.75] text-[var(--pf-fg)]/75 transition-all duration-700 sm:text-lg"
+              <SplitWordReveal
+                as="h3"
+                text="Je crée, j'explore, j'imagine."
+                className="font-[family-name:var(--font-heading)] text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--pf-fg)]"
+                delayStepMs={22}
+              />
+
+              <div className="space-y-4 pt-1">
+                {settings.bioParagraphs.slice(0, -1).map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className={`leading-[1.75] transition-all duration-700 ${
+                      idx === 0
+                        ? 'text-base font-normal text-[var(--pf-fg)] sm:text-lg'
+                        : 'text-base font-light text-[var(--pf-fg)]/75'
+                    }`}
+                    style={{
+                      transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                      transitionDelay: `${180 + idx * 100}ms`,
+                      opacity: bioVisible ? 1 : 0,
+                      transform: bioVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, 16px, 0)',
+                    }}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              {settings.bioParagraphs.length > 1 && (
+                <div
+                  className="relative overflow-hidden border-y border-[var(--pf-border)] py-3 transition-opacity duration-700"
                   style={{
-                    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                    transitionDelay: `${240 + idx * 120}ms`,
+                    transitionDelay: '420ms',
                     opacity: bioVisible ? 1 : 0,
-                    transform: bioVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, 18px, 0)',
                   }}
                 >
-                  {paragraph}
-                </p>
-              ))}
+                  <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap">
+                    {[0, 1].map((dup) => (
+                      <div key={dup} className="flex items-center gap-8">
+                        <span className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--pf-fg)]/85">
+                          {settings.bioParagraphs[settings.bioParagraphs.length - 1]}
+                        </span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--pf-accent)]" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div
-                className="flex flex-wrap items-center gap-5 pt-4 transition-all duration-700"
+                className="flex flex-wrap items-center gap-5 pt-2 transition-all duration-700"
                 style={{
-                  transitionDelay: '380ms',
+                  transitionDelay: '480ms',
                   opacity: bioVisible ? 1 : 0,
                 }}
               >

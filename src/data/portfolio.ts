@@ -82,8 +82,10 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
     aboutStatement:
       'Allier sensibilité graphique et culture digitale pour façonner des projets justes et mémorables.',
     bioParagraphs: [
-      "Actuellement assistante digitale en formation, je développe un regard transversal entre design graphique, communication visuelle et expériences numériques.",
-      "J'accorde une attention particulière à la clarté des compositions, à la force typographique et à la cohérence de chaque univers de marque.",
+      'Derrière chaque création, il y a une idée, une intention et une histoire à raconter.',
+      "Passionnée par l'univers du digital et de la création visuelle, j'explore les possibilités du design graphique et des outils numériques pour donner vie aux idées et concevoir des univers visuels singuliers.",
+      "J'aime expérimenter, jouer avec les formes, les couleurs et la typographie, tout en recherchant l'équilibre entre esthétique, cohérence et créativité.",
+      "À travers mes projets, je continue d'affirmer mon identité créative et de développer ma vision du design.",
     ],
     portraitImage: '/images/portrait.jpg',
     portraitCaption: 'Mame Arame Pouye',

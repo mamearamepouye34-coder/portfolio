@@ -131,7 +131,14 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
             heroHeadline: (row.hero_headline as string) ?? d.heroHeadline,
             marqueeWords: (row.marquee_words as string[]) ?? d.marqueeWords,
             aboutStatement: (row.about_statement as string) ?? d.aboutStatement,
-            bioParagraphs: (row.bio_paragraphs as string[]) ?? d.bioParagraphs,
+            bioParagraphs:
+              Array.isArray(row.bio_paragraphs) &&
+              (row.bio_paragraphs as string[]).length > 0 &&
+              !String((row.bio_paragraphs as string[])[0]).startsWith(
+                'Actuellement assistante digitale en formation'
+              )
+                ? (row.bio_paragraphs as string[])
+                : d.bioParagraphs,
             portraitImage: (row.portrait_image as string) ?? d.portraitImage,
             portraitCaption: (row.portrait_caption as string) ?? d.portraitCaption,
             cvUrl: (row.cv_url as string) ?? d.cvUrl,
