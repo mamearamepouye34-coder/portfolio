@@ -161,7 +161,12 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
                 const dbGallery = Array.isArray(p.gallery)
                   ? (p.gallery as string[]).filter((g) => Boolean(g && g.trim()))
                   : [];
-                const useFallbackMedia = Boolean(fallback) && !dbImage && dbGallery.length === 0;
+                const isStalePharmaTest =
+                  id === 'pharma-plus' &&
+                  (dbImage.includes('1797031527188-2eywk0.jpg') ||
+                    dbImage.includes('1797031149284-028aeu.png'));
+                const useFallbackMedia =
+                  Boolean(fallback) && ((!dbImage && dbGallery.length === 0) || isStalePharmaTest);
 
                 return {
                   id,
