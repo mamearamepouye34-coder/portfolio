@@ -11,7 +11,7 @@ create table if not exists public.portfolio_settings (
   role_label text not null default 'Assistante digitale en formation',
   hero_headline text not null default 'Assistante digitale en formation, passionnée par le design graphique, le digital et la création d''expériences visuelles.',
   marquee_words jsonb not null default '["DESIGN GRAPHIQUE", "DIGITAL DESIGN", "CRÉATIVITÉ", "UI/UX"]'::jsonb,
-  about_statement text not null default 'Allier sensibilité graphique et culture digitale pour façonner des projets justes et mémorables.',
+  about_statement text not null default 'Mon parcours a changé de direction, mais ma curiosité est restée intacte. Aujourd''hui, j''explore le design graphique et le digital pour transformer les idées en expériences visuelles.',
   bio_paragraphs jsonb not null default '["Derrière chaque création, il y a une idée, une intention et une histoire à raconter.", "Passionnée par l''univers du digital et de la création visuelle, j''explore les possibilités du design graphique et des outils numériques pour donner vie aux idées et concevoir des univers visuels singuliers.", "J''aime expérimenter, jouer avec les formes, les couleurs et la typographie, tout en recherchant l''équilibre entre esthétique, cohérence et créativité.", "À travers mes projets, je continue d''affirmer mon identité créative et de développer ma vision du design."]'::jsonb,
   portrait_image text not null default '/images/portrait.jpg',
   portrait_caption text not null default 'Mame Arame Pouye',

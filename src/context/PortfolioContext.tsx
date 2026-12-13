@@ -130,7 +130,13 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
             roleLabel: (row.role_label as string) ?? d.roleLabel,
             heroHeadline: (row.hero_headline as string) ?? d.heroHeadline,
             marqueeWords: (row.marquee_words as string[]) ?? d.marqueeWords,
-            aboutStatement: (row.about_statement as string) ?? d.aboutStatement,
+            aboutStatement:
+              row.about_statement &&
+              !String(row.about_statement).startsWith(
+                'Allier sensibilité graphique et culture digitale'
+              )
+                ? (row.about_statement as string)
+                : d.aboutStatement,
             bioParagraphs:
               Array.isArray(row.bio_paragraphs) &&
               (row.bio_paragraphs as string[]).length > 0 &&

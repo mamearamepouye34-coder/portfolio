@@ -80,7 +80,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
       "Assistante digitale en formation, passionnée par le design graphique, le digital et la création d'expériences visuelles.",
     marqueeWords: ['DESIGN GRAPHIQUE', 'DIGITAL DESIGN', 'CRÉATIVITÉ', 'UI/UX'],
     aboutStatement:
-      'Allier sensibilité graphique et culture digitale pour façonner des projets justes et mémorables.',
+      "Mon parcours a changé de direction, mais ma curiosité est restée intacte. Aujourd'hui, j'explore le design graphique et le digital pour transformer les idées en expériences visuelles.",
     bioParagraphs: [
       'Derrière chaque création, il y a une idée, une intention et une histoire à raconter.',
       "Passionnée par l'univers du digital et de la création visuelle, j'explore les possibilités du design graphique et des outils numériques pour donner vie aux idées et concevoir des univers visuels singuliers.",
