@@ -122,14 +122,25 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
       title: 'Pharma+',
       category: 'Identité visuelle & Projet digital',
       shortDescription: 'Identité visuelle et projet digital dans le domaine de la santé.',
-      image: '',
+      image: '/images/pharma-plus/brand-guideline.jpg',
       aspect: 'landscape',
-      gallery: ['', ''],
+      gallery: [
+        '/images/pharma-plus/abribus.jpg',
+        '/images/pharma-plus/flyer.jpg',
+        '/images/pharma-plus/cartes-visite.png',
+        '/images/pharma-plus/logo.png',
+        '/images/pharma-plus/logo-horizontal.png',
+      ],
       editorialNote:
-        'Emplacement dédié à la présentation de votre démarche pour Pharma+ : positionnement, choix typographiques, palette et réflexion digitale autour de la santé.',
+        "Création de l'identité visuelle complète de Pharma+ : conception du logotype croix et géolocalisation, planche Brand Guideline, cartes de visite, flyer promotionnel et affichage abribus.",
       meta: {
-        context: 'Domaine de la santé',
-        deliverables: ['Identité visuelle', 'Projet digital', 'Direction artistique'],
+        context: 'Domaine de la santé — Application & Identité',
+        deliverables: [
+          'Identité visuelle & Logo',
+          'Brand Guideline',
+          'Abribus & Flyer',
+          'Cartes de visite',
+        ],
       },
     },
     {

@@ -73,12 +73,12 @@ values
     'Pharma+',
     'Identité visuelle & Projet digital',
     'Identité visuelle et projet digital dans le domaine de la santé.',
-    '',
+    '/images/pharma-plus/brand-guideline.jpg',
     'landscape',
-    '["", ""]'::jsonb,
-    'Emplacement dédié à la présentation de votre démarche pour Pharma+ : positionnement, choix typographiques, palette et réflexion digitale autour de la santé.',
-    'Domaine de la santé',
-    '["Identité visuelle", "Projet digital", "Direction artistique"]'::jsonb
+    '["/images/pharma-plus/abribus.jpg", "/images/pharma-plus/flyer.jpg", "/images/pharma-plus/cartes-visite.png", "/images/pharma-plus/logo.png", "/images/pharma-plus/logo-horizontal.png"]'::jsonb,
+    'Création de l''identité visuelle complète de Pharma+ : conception du logotype croix et géolocalisation, planche Brand Guideline, cartes de visite, flyer promotionnel et affichage abribus.',
+    'Domaine de la santé — Application & Identité',
+    '["Identité visuelle & Logo", "Brand Guideline", "Abribus & Flyer", "Cartes de visite"]'::jsonb
   ),
   (
     'lolli',
