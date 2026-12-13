@@ -154,25 +154,44 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       const nextProjects: ProjectItem[] =
         projectRows.length > 0
           ? reindexProjects(
-              projectRows.map((p, idx) => ({
-                id: String(p.id),
-                index: formatIndex(idx),
-                sortOrder: Number(p.sort_order ?? idx + 1),
-                title: String(p.title ?? ''),
-                category: String(p.category ?? ''),
-                shortDescription: String(p.short_description ?? ''),
-                image: String(p.image ?? ''),
-                aspect:
-                  (p.aspect as 'landscape' | 'portrait' | 'square') ?? 'landscape',
-                gallery: Array.isArray(p.gallery) ? (p.gallery as string[]) : ['', ''],
-                editorialNote: String(p.editorial_note ?? ''),
-                meta: {
-                  context: String(p.context ?? ''),
-                  deliverables: Array.isArray(p.deliverables)
-                    ? (p.deliverables as string[])
-                    : [],
-                },
-              }))
+              projectRows.map((p, idx) => {
+                const id = String(p.id);
+                const fallback = DEFAULT_PORTFOLIO_STATE.projects.find((d) => d.id === id);
+                const dbImage = String(p.image ?? '').trim();
+                const dbGallery = Array.isArray(p.gallery)
+                  ? (p.gallery as string[]).filter((g) => Boolean(g && g.trim()))
+                  : [];
+                const useFallbackMedia = Boolean(fallback) && !dbImage && dbGallery.length === 0;
+
+                return {
+                  id,
+                  index: formatIndex(idx),
+                  sortOrder: Number(p.sort_order ?? idx + 1),
+                  title: String(p.title ?? ''),
+                  category: String(p.category ?? ''),
+                  shortDescription: String(p.short_description ?? ''),
+                  image: useFallbackMedia ? fallback!.image : dbImage,
+                  aspect: useFallbackMedia
+                    ? fallback!.aspect
+                    : ((p.aspect as 'landscape' | 'portrait' | 'square') ?? 'landscape'),
+                  gallery: useFallbackMedia
+                    ? fallback!.gallery
+                    : Array.isArray(p.gallery)
+                      ? (p.gallery as string[])
+                      : ['', ''],
+                  editorialNote: useFallbackMedia
+                    ? fallback!.editorialNote
+                    : String(p.editorial_note ?? ''),
+                  meta: {
+                    context: useFallbackMedia ? fallback!.meta.context : String(p.context ?? ''),
+                    deliverables: useFallbackMedia
+                      ? fallback!.meta.deliverables
+                      : Array.isArray(p.deliverables)
+                        ? (p.deliverables as string[])
+                        : [],
+                  },
+                };
+              })
             )
           : DEFAULT_PORTFOLIO_STATE.projects;
 
