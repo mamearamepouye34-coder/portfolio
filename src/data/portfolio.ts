@@ -128,6 +128,7 @@ export const DEFAULT_PORTFOLIO_STATE: PortfolioState = {
       aspect: 'landscape',
       gallery: [
         '/images/pharma-plus/abribus.jpg',
+        '/images/pharma-plus/carrousel.png',
         '/images/pharma-plus/flyer.jpg',
         '/images/pharma-plus/cartes-visite.png',
         '/images/pharma-plus/logo.png',
